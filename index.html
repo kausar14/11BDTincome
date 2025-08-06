@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>11BDTincome</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f2f2f2;
+    }
+
+    header {
+      background: #00796b;
+      padding: 20px;
+      color: white;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    h3 {
+      color: #00796b;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      background: #00796b;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+      margin-top: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #004d40;
+    }
+
+    .job-section {
+      background: #e0f2f1;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .support-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #00796b;
+      color: white;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      border-radius: 50%;
+      border: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    .status-message {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    #withdrawSection {
+      display: none;
+      margin-top: 10px;
+    }
+
+    #withdrawHistory {
+      padding-left: 20px;
+    }
+
+    @media(max-width: 600px) {
+      header {
+        font-size: 20px;
+        padding: 15px;
+      }
+
+      .container {
+        margin: 15px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>🧾 11BDTincome</header>
+
+  <div class="container">
+    
+    <h3>💰 বর্তমান ব্যালেন্স: <span id="balanceDisplay">0.00</span> টাকা</h3>
+    <button onclick="checkBalance()">🔁 রিফ্রেশ ব্যালেন্স</button>
+
+    <div class="job-section">
+      <h3>?📝টাক্স পূরণ করার নিয়ম</h3>
+      <p>লিংকে যান ➤ ১৫ সেকেন্ড ভিডিও দেখুন</p>
+      <button onclick="startJob()">🚀 জব শুরু</button>
+      <button id="okButton" onclick="completeJob()" style="display:none;">✅ OK</button>
+    </div>
+
+    <h3 onclick="toggleWithdraw()">📤 উইথড্র রিকোয়েস্ট ⬇️</h3>
+
+    <div id="withdrawSection">
+      <form id="withdrawForm">
+        <label>👤 নাম:</label>
+        <input type="text" id="name" required />
+        <label>📱 মোবাইল নম্বর:</label>
+        <input type="text" id="phone" required />
+        <label>💳 পেমেন্ট অপশন:</label>
+        <select id="method" required>
+          <option value="বিকাশ">বিকাশ</option>
+          <option value="নগদ">নগদ</option>
+        </select>
+        <label>💸 এমাউন্ট (৳):</label>
+        <input type="number" id="amount" required />
+        <button type="submit">📨 উইথড্র পাঠান</button>
+      </form>
+      <p id="status" class="status-message"></p>
+
+      <h4>📚 উইথড্র হিস্টোরি:</h4>
+      <ul id="withdrawHistory"></ul>
+    </div>
+  </div>
+
+  <a href="https://t.me/kaosar8394" target="_blank">
+    <button class="support-button">✉️</button>
+  </a>
+
+  <script>
+    let balance = 0.00;
+
+    function checkBalance() {
+      document.getElementById("balanceDisplay").innerText = balance.toFixed(2);
+    }
+
+    function startJob() {
+      const links = [
+        "https://www.profitableratecpm.com/w0r07qa23f?key=9bb158632ebf31fba1c3f4cfb3a488c8",
+        "https://www.profitableratecpm.com/whf9wq56?key=fc80663556309cdde00169f6d65e6d3a",
+        "https://www.profitableratecpm.com/vnk1cb04zh?key=13cd7aba8bd5fa86d843c5238dda55f4"
+      ];
+      links.forEach(link => {
+        window.open(link, "_blank");
+      });
+
+      setTimeout(() => {
+        document.getElementById("okButton").style.display = "block";
+      }, 15000);
+    }
+
+    function completeJob() {
+      balance += 0.25;
+      checkBalance();
+      alert("✅ ২৫ পয়সা ব্যালেন্সে যোগ হয়েছে!");
+      document.getElementById("okButton").style.display = "none";
+    }
+
+    function toggleWithdraw() {
+      const section = document.getElementById("withdrawSection");
+      section.style.display = section.style.display === "none" ? "block" : "none";
+    }
+
+    function saveWithdrawHistory(entry) {
+      let history = JSON.parse(localStorage.getItem("withdrawHistory")) || [];
+      history.push(entry);
+      localStorage.setItem("withdrawHistory", JSON.stringify(history));
+      displayWithdrawHistory();
+    }
+
+    function displayWithdrawHistory() {
+      const historyList = document.getElementById("withdrawHistory");
+      const history = JSON.parse(localStorage.getItem("withdrawHistory")) || [];
+      historyList.innerHTML = "";
+      history.reverse().forEach((item) => {
+        const li = document.createElement("li");
+        li.innerText = `📅 ${item.date} 🕒 ${item.time} ➤ ${item.name} ${item.amount}৳ উইথড্র করেছেন (${item.method})`;
+        historyList.appendChild(li);
+      });
+    }
+
+    displayWithdrawHistory();
+
+    document.getElementById("withdrawForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const amount = parseFloat(document.getElementById("amount").value);
+      const method = document.getElementById("method").value;
+
+      if (amount < 200) {
+        document.getElementById("status").innerText = "❌ মিনিমাম উইথড্র এমাউন্ট ২০০ টাকা।";
+        document.getElementById("status").style.color = "red";
+        return;
+      }
+
+      if (amount > balance) {
+        document.getElementById("status").innerText = "❌ পর্যাপ্ত ব্যালেন্স নেই।";
+        document.getElementById("status").style.color = "red";
+        return;
+      }
+
+      const now = new Date();
+      const date = now.toLocaleDateString('bn-BD');
+      const time = now.toLocaleTimeString('bn-BD');
+
+      const message = `📥 *নতুন উইথড্র রিকোয়েস্ট* \n👤 নাম: ${name}\n📱 মোবাইল: ${phone}\n💳 মাধ্যম: ${method}\n💸 এমাউন্ট: ${amount}৳\n📅 তারিখ: ${date}\n🕒 সময়: ${time}`;
+
+      fetch(
+        `https://api.telegram.org/bot8453426225:AAEoVPFm8RFNmvAablMcFh9UCyyIboHKUuI/sendMessage`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: "7272755271",
+            text: message,
+            parse_mode: "Markdown",
+          }),
+        }
+      )
+        .then((response) => {
+          document.getElementById("status").innerText = "✅ রিকোয়েস্ট পাঠানো হয়েছে!";
+          document.getElementById("status").style.color = "green";
+          balance -= amount;
+          checkBalance();
+          document.getElementById("withdrawForm").reset();
+
+          saveWithdrawHistory({ name, method, amount, date, time });
+        })
+        .catch((error) => {
+          document.getElementById("status").innerText = "❌ সমস্যা হয়েছে, আবার চেষ্টা করুন।";
+          document.getElementById("status").style.color = "red";
+        });
+    });
+  </script>
+</body>
+</html>
